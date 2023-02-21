@@ -7,7 +7,8 @@ RUN mkdir -p /usr/src/app
 WORKDIR /usr/src/app
 
 # Copy our package.json file
-ADD package.json /usr/src/app
+COPY package.json /usr/src/app
+COPY package-lock.json /usr/src/app
 
 # Install our packages
 RUN npm install

@@ -46,36 +46,36 @@ module.exports = function (passport) {
       }
     )
   );
-  passport.use(
-    new FacebookStrategy(
-      {
-        clientID: process.env.FACEBOOK_APP_ID,
-        clientSecret: process.env.FACEBOOK_APP_SECRET,
-        callbackURL: `${process.env.MAIL_USER}/auth/facebook/callback`,
-        profileFields: ["id", "emails", "displayName"],
-        // enableProof: true
-      },
-      function (accessToken, refreshToken, profile, cb) {
-        var user = { oAuthID: profile.id, username: profile.displayName };
-        User.findOrCreate({
-          where: {
-            email: profile.emails[0].value,
-          },
-          defaults: {
-            oAuthID: profile.id,
-            username: profile.displayName,
-            active: true,
-          },
-        })
-          .then(function (user) {
-            return cb(null, user[0]);
-          })
-          .catch(function (err) {
-            return cb(err, null);
-          });
-      }
-    )
-  );
+  // passport.use(
+  //   new FacebookStrategy(
+  //     {
+  //       clientID: process.env.FACEBOOK_APP_ID,
+  //       clientSecret: process.env.FACEBOOK_APP_SECRET,
+  //       callbackURL: `${process.env.MAIL_USER}/auth/facebook/callback`,
+  //       profileFields: ["id", "emails", "displayName"],
+  //       // enableProof: true
+  //     },
+  //     function (accessToken, refreshToken, profile, cb) {
+  //       var user = { oAuthID: profile.id, username: profile.displayName };
+  //       User.findOrCreate({
+  //         where: {
+  //           email: profile.emails[0].value,
+  //         },
+  //         defaults: {
+  //           oAuthID: profile.id,
+  //           username: profile.displayName,
+  //           active: true,
+  //         },
+  //       })
+  //         .then(function (user) {
+  //           return cb(null, user[0]);
+  //         })
+  //         .catch(function (err) {
+  //           return cb(err, null);
+  //         });
+  //     }
+  //   )
+  // );
 
   passport.use(
     "local-login",

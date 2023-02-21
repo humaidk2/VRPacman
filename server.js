@@ -5,7 +5,7 @@ const express = require("express");
 //   key: fs.readFileSync(sslPath + 'privkey.pem'),
 //   cert: fs.readFileSync(sslPath + 'fullchain.pem')
 // };
-
+require("dotenv").config();
 const app = express();
 const http = require("http").Server(app);
 //const http = require('https').createServer(options, app);
@@ -51,27 +51,26 @@ io.on("connection", function (socket) {
 });
 
 // DATABASE
-var mysql = require("mysql");
+// var mysql = require("mysql");
 
-mysql.createConnection({
-  user: "root",
-  password: process.env.DB_PASSWORD,
-  database: "PacmanVR",
-});
+// mysql.createConnection({
+//   user: process.env.DB_USER,
+//   password: process.env.DB_PASSWORD,
+//   database: process.env.DB_NAME,
+// });
 
 var Sequelize = require("sequelize");
 var sequelize = new Sequelize({
-  database: "PacmanVR",
-  username: "root",
+  database: process.env.DB_NAME,
+  username: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
-  host: "localhost",
-  dialect: "mysql",
+  host: process.env.DB_HOST,
+  dialect: process.env.DB_TYPE,
 });
 
 sequelize
   .authenticate()
-  .then(function (err) {
-  })
+  .then(function (err) {})
   .catch(function (err) {
     console.log("Unable to connect to the database:", err);
   });
@@ -79,7 +78,7 @@ sequelize
 require("./config/passport")(passport); //pass passport for configuration
 
 // MIDDLEWARE
-app.use(helmet());
+// app.use(helmet());
 app.use(morgan("dev"));
 app.use(cookieParser());
 app.use(bodyParser.json());
