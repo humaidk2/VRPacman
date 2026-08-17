@@ -79,7 +79,7 @@ convertData (data, strName) {
     return oneMap;
   }
 
-componentWillMount(){
+UNSAFE_componentWillMount(){
     var that = this;
     this.setState({
       loading : true
@@ -337,11 +337,11 @@ shouldComponentUpdate(){
   return true;
 }
 
-componentWillReceiveProps(nextprops){
+UNSAFE_componentWillReceiveProps(nextprops){
   this.setState({showMaps: nextprops.showMaps, singleMap: nextprops.singleMap});
 }
 
-componentWillMount(){
+UNSAFE_componentWillMount(){
   if(this.state.showMaps === 'publicMaps'){
     this.setState({clickedIcon: 'insertcoin'});
   } else if(this.state.showMaps === 'myMaps'){

@@ -6,7 +6,7 @@ import Ranked from './ranked';
 import Unranked from './unranked';
 import App from './app';
 import MazeStore from './store';
-import ReactDOM from 'react-dom';
+import {createRoot} from 'react-dom/client';
 import React from 'react';
 import MultiplayerMazeRunner from './multiplayerMazeRunner';
 import MultiplayerRanked from './multiplayerRanked';
@@ -85,4 +85,4 @@ var MainRouter = () => (
 );
 
 
-ReactDOM.render(<MainRouter />, document.getElementById('app'));
+createRoot(document.getElementById('app')).render(<MainRouter />);

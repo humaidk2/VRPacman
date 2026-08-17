@@ -14,7 +14,7 @@ export default class MyMaps extends React.Component{
   }
 
 
-componentWillMount(){
+UNSAFE_componentWillMount(){
   if(this.props.showMaps === 'publicMaps'){
     this.setState({clickedIcon: 'insertcoin'});
   } else if(this.props.showMaps === 'myMaps'){

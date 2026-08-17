@@ -60,7 +60,7 @@ export default class MazeRunner extends React.Component {
     this.engine.clear(BABYLON.Color3.Black(), false, false);
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
     this.props.router.setRouteLeaveHook(this.props.route, this.routerWillLeave);
   }
 

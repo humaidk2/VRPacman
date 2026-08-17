@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import {Router, Route, browserHistory, Link} from 'react-router';
 
 var MazeEditor = (props) => (
@@ -141,7 +142,7 @@ var MazeEditor = (props) => (
 // PropTypes tell other developers what `props` a component expects
 // Warnings will be shown in the console when the defined rules are violated
 MazeEditor.propTypes = {
-  maze: React.PropTypes.array.isRequired
+  maze: PropTypes.array.isRequired
 };
 
 // In the ES6 spec, files are "modules" and do not share a top-level scope.
