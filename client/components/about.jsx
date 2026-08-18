@@ -30,7 +30,7 @@ export default class About extends React.Component {
     return randomized;
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
     this.props.router.setRouteLeaveHook(
         this.props.route,
         this.routerWillLeave

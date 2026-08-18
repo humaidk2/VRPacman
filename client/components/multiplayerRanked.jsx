@@ -24,7 +24,7 @@ export default class Ranked extends React.Component {
     }
   }
 
- componentWillMount() {
+ UNSAFE_componentWillMount() {
     this.props.router.setRouteLeaveHook(
         this.props.route,
         this.routerWillLeave

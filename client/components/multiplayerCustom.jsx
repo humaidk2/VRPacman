@@ -22,7 +22,7 @@ export default class MultiplayerCustom extends React.Component {
                  [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]];
   }
 
-   componentWillMount() {
+   UNSAFE_componentWillMount() {
     this.props.router.setRouteLeaveHook(
         this.props.route,
         this.routerWillLeave

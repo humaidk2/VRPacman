@@ -1,4 +1,5 @@
 var Sequelize = require("sequelize");
+var syncAndSeed = require("./syncAndSeed");
 var sequelize = new Sequelize({
   database: process.env.DB_NAME,
   username: process.env.DB_USER,
@@ -94,8 +95,7 @@ var mpHighScores_VR = sequelize.define(
   }
 );
 
-// force: true will drop the table if it already exists
-spHighScores_VR.sync({ force: true }).then(function () {
+syncAndSeed(spHighScores_VR, "spHighScores_VR", function () {
   spHighScores_VR.create({
     username: "wells",
     score: 20,
@@ -126,21 +126,21 @@ spHighScores_VR.sync({ force: true }).then(function () {
   });
 });
 
-spHighScores_PC.sync({ force: true }).then(function () {
+syncAndSeed(spHighScores_PC, "spHighScores_PC", function () {
   spHighScores_PC.create({
     username: "wells",
     score: 10,
   });
 });
 
-mpHighScores_VR.sync({ force: true }).then(function () {
+syncAndSeed(mpHighScores_VR, "mpHighScores_VR", function () {
   mpHighScores_VR.create({
     username: "wells",
     score: 10,
   });
 });
 
-mpHighScores_PC.sync({ force: true }).then(function () {
+syncAndSeed(mpHighScores_PC, "mpHighScores_PC", function () {
   mpHighScores_PC.create({
     username: "wells",
     score: 10,

@@ -24,7 +24,7 @@ export default class ProfilePage extends React.Component {
     this.mapSelect = this.mapSelect.bind(this);
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
     this.getMyMazes();
     window.selectedMaze = null;
   }

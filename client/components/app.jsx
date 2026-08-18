@@ -154,7 +154,7 @@ export default class App extends React.Component {
     this.convertData = this.convertData.bind(this);
     this.getMaps();
   }
-  componentWillMount(){
+  UNSAFE_componentWillMount(){
 
 
   }
