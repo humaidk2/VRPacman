@@ -1,4 +1,5 @@
 var Sequelize = require("sequelize");
+var syncAndSeed = require("./syncAndSeed");
 var sequelize = new Sequelize({
   database: process.env.DB_NAME,
   username: process.env.DB_USER,
@@ -24,6 +25,6 @@ var ResetPassword = sequelize.define(
   }
 );
 
-ResetPassword.sync({ force: true });
+syncAndSeed(ResetPassword, "ResetPassword");
 
 module.exports = ResetPassword;

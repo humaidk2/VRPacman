@@ -1,4 +1,5 @@
 var Sequelize = require("sequelize");
+var syncAndSeed = require("./syncAndSeed");
 var sequelize = new Sequelize({
   database: process.env.DB_NAME,
   username: process.env.DB_USER,
@@ -28,7 +29,7 @@ var Maps = sequelize.define(
   }
 );
 
-Maps.sync({ force: true }).then(function () {
+syncAndSeed(Maps, "Maps", function () {
   Maps.create({
     mapData:
       "1111111111111111222122222222122220212111111212072022202112022202211121211217111221222121121222122121014222101212212101111110121221210000000012122121111001111212222222100122222221111210012111122312222222222102201211111111210212022222222220211122111111112211",

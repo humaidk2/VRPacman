@@ -1,4 +1,5 @@
 var Sequelize = require("sequelize");
+var syncAndSeed = require("./syncAndSeed");
 var sequelize = new Sequelize({
   database: process.env.DB_NAME,
   username: process.env.DB_USER,
@@ -89,8 +90,7 @@ User.generateHash = function (password) {
 User.validPassword = function (password, hash) {
   return bcrypt.compareSync(password, hash);
 };
-// force: true will drop the table if it already exists
-User.sync({ force: true }).then(function () {
+syncAndSeed(User, "User", function () {
   return User.create({
     username: "admin",
     email: "testtest@gmail.com",
